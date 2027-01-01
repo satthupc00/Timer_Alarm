@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">Timer Alarm</string>
+    <string name="app_name">M Timer Alarm</string>
     <string name="watermark">Created by Mondiro</string>
-    <string name="brand_m">Mondiro</string>
+    <string name="brand_m">M</string>
     <string name="brand_app">Timer Alarm</string>
     <string name="brand_desc">Nhắc đồ ăn sáng &amp; hạn gói 3G/4G</string>
     <string name="latest">latest</string>
@@ -50,10 +50,10 @@
     <string name="update_failed">Không kiểm tra được bản cập nhật: %1$s</string>
     <string name="update_available">Có bản mới v%1$s</string>
     <string name="update_now">Cập nhật</string>
-    <string name="update_dialog_title">Mondiro Timer Alarm v%1$s</string>
+    <string name="update_dialog_title">M Timer Alarm v%1$s</string>
     <string name="update_install">Tải &amp; cài đặt</string>
     <string name="update_later">Để sau</string>
     <string name="update_downloading">Đang tải %1$d%%</string>
     <string name="update_download_failed">Tải bản cập nhật thất bại: %1$s</string>
-    <string name="update_need_unknown_sources">Hãy cho phép \"Cài ứng dụng không rõ nguồn\" cho Timer Alarm rồi quay lại app.</string>
+    <string name="update_need_unknown_sources">Hãy cho phép \"Cài ứng dụng không rõ nguồn\" cho M Timer Alarm rồi quay lại app.</string>
 </resources>

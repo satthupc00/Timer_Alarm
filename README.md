@@ -1,4 +1,4 @@
-# Mondiro Timer Alarm
+# M Timer Alarm
 
 App Android cá nhân (Z Fold 7) gồm 2 tính năng nhắc nhở theo thời gian:
 

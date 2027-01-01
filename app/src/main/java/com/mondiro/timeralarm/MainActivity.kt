@@ -173,10 +173,8 @@ class MainActivity : AppCompatActivity() {
         }
         requestNotificationPermissionIfNeeded()
 
-        btnCheckUpdate.setOnClickListener { checkForUpdate(manual = true) }
+        btnCheckUpdate.setOnClickListener { checkForUpdate() }
         btnUpdateNow.setOnClickListener { pendingRelease?.let { showUpdateDialog(it) } }
-        // Mở app là tự kiểm tra bản mới (im lặng nếu lỗi mạng). Gập/mở máy tạo lại Activity -> không check lại.
-        if (savedInstanceState == null) checkForUpdate(manual = false)
     }
 
     override fun onResume() {
@@ -200,7 +198,7 @@ class MainActivity : AppCompatActivity() {
 
     // ---------- Cập nhật app qua GitHub Releases ----------
 
-    private fun checkForUpdate(manual: Boolean) {
+    private fun checkForUpdate() {
         if (updateSpin != null || downloading) return
         updateSpin = Motion.spin(ivCheckUpdate)
         UpdateChecker.check { result ->
@@ -215,9 +213,7 @@ class MainActivity : AppCompatActivity() {
                         tvLatest.visibility = View.VISIBLE
                         Motion.pop(tvLatest, 0.6f)
                     }
-                    if (manual) {
-                        Toast.makeText(this, getString(R.string.update_latest_toast, BuildConfig.VERSION_NAME), Toast.LENGTH_SHORT).show()
-                    }
+                    Toast.makeText(this, getString(R.string.update_latest_toast, BuildConfig.VERSION_NAME), Toast.LENGTH_SHORT).show()
                 }
                 is UpdateChecker.Result.Available -> {
                     tvLatest.visibility = View.GONE
@@ -228,12 +224,10 @@ class MainActivity : AppCompatActivity() {
                         Motion.rise(listOf(updateBanner))
                     }
                     if (updatePulse == null) updatePulse = Motion.pulse(btnUpdateNow)
-                    if (manual) showUpdateDialog(result.release)
+                    showUpdateDialog(result.release)
                 }
                 is UpdateChecker.Result.Error -> {
-                    if (manual) {
-                        Toast.makeText(this, getString(R.string.update_failed, result.message), Toast.LENGTH_LONG).show()
-                    }
+                    Toast.makeText(this, getString(R.string.update_failed, result.message), Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -246,7 +240,7 @@ class MainActivity : AppCompatActivity() {
         btnUpdateNow.scaleY = 1f
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.update_dialog_title, release.version))
-            .setMessage(release.notes.ifBlank { getString(R.string.update_available, release.version) })
+            .setMessage(getString(R.string.update_available, release.version))
             .setPositiveButton(R.string.update_install) { _, _ -> startDownload(release) }
             .setNegativeButton(R.string.update_later, null)
             .show()

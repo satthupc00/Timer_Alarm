@@ -1,9 +1,6 @@
-## Có gì mới trong bản 1.2
+## Có gì mới trong bản 1.2.1
 
-**Quan trọng – bản Android này là app MỚI**
-- App đã được đăng ký chính chủ với Google (Android Developer Console) để không còn bị Play Protect chặn khi cập nhật.
-- Vì vậy app đổi sang mã app mới `com.mondiro.timer`, **không cài đè lên bản cũ được** (khoá ký giữ nguyên).
-- Cách lên đời: cài `Mondiro-TimerAlarm-v1.2.apk` → mở app, cấp lại quyền (SMS, thông báo, báo thức toàn màn hình) và bật lại các nhắc nhở → kiểm tra → gỡ bản cũ.
-- Từ bản này trở đi, cập nhật sẽ cài đè bình thường.
+- Đổi tên app thành **M Timer Alarm**, nhắc nhở và cài đặt cũ giữ nguyên.
+- App chỉ kiểm tra bản mới khi bạn bấm nút kiểm tra cập nhật, không tự hiện thông báo.
 
 Created by Mondiro

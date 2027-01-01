@@ -95,6 +95,6 @@ jobs:
             echo "Release $TAG đã có - bỏ qua."
           else
             gh release create "$TAG" "${{ steps.apk.outputs.file }}" \
-              --title "Mondiro Timer Alarm $TAG" \
+              --title "M Timer Alarm $TAG" \
               --notes-file RELEASE_NOTES.md
           fi
